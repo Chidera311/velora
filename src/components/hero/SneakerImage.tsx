@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
@@ -51,7 +51,7 @@ export default function SneakerImage() {
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 pointer-events-none flex items-center justify-center"
+      className="absolute inset-0 pointer-events-none flex items-center justify-end pr-8 sm:pr-16 lg:pr-24"
       style={{ perspective: "1000px" }}
     >
       <div

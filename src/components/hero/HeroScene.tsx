@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
@@ -42,7 +42,7 @@ function PurpleRing() {
 export default function HeroScene() {
   return (
     <>
-      <div className="absolute inset-0 h-full w-full">
+      <div className="absolute inset-0 h-full w-full pointer-events-none">
         <Canvas
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

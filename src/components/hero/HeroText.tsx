@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useRef, useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -59,16 +60,18 @@ export default function HeroText() {
           transition={{ duration: 0.7, delay: 1.5 }}
           className="flex flex-wrap items-center gap-3 sm:gap-4"
         >
-          <Button
-            size="lg"
-            className="group relative overflow-hidden text-sm sm:text-base"
-            aria-label="Explore Collection"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              Explore Collection
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Button>
+          <Link href="/shop">
+            <Button
+              size="lg"
+              className="group relative overflow-hidden text-sm sm:text-base"
+              aria-label="Explore Collection"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                Explore Collection
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Button>
+          </Link>
 
           <Button
             size="lg"
