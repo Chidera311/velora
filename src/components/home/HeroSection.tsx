@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Instagram, Twitter, Youtube, Linkedin } from "@/components/ui/BrandIcons";
 import HeroScene from "@/components/hero/HeroScene";
 import HeroText from "@/components/hero/HeroText";
@@ -53,24 +53,23 @@ export default function HeroSection() {
 
   return (
     <section className="relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-velora-black">
-      {/* 3D background + floating sneaker image */}
       <HeroScene />
 
-      {/* Vignette for text legibility */}
       <div className="hero-vignette pointer-events-none absolute inset-0 z-[1]" />
 
-      {/* Left content block: badge + headline + subtext + CTAs */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1600px] px-6 lg:px-12">
-        <div className="flex w-full flex-col justify-center pt-24 lg:w-1/2">
+      {/* Left content block */}
+      <div className="relative z-20 mx-auto flex h-full max-w-[1600px] px-6 lg:px-12">
+        <div className="flex w-full flex-col justify-center pt-24 pb-20 lg:w-1/2 lg:pb-0">
           <span className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-violet-200 backdrop-blur">
-            <span className="text-violet-400">✦</span> Premium Lifestyle Brand
+            <Sparkles size={12} className="text-violet-400" />
+            Premium Lifestyle Brand
           </span>
 
           <HeroText />
         </div>
       </div>
 
-      {/* Slide counter 01-04 on the right edge */}
+      {/* Slide counter */}
       <div className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 lg:flex">
         {SLIDES.map((num) => (
           <button
@@ -90,7 +89,7 @@ export default function HeroSection() {
         ))}
       </div>
 
-      {/* Vertical "SCROLL TO EXPLORE" on the left */}
+      {/* Vertical "SCROLL TO EXPLORE" */}
       <div className="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 items-center gap-3 lg:flex">
         <span className="h-10 w-px bg-white/30" />
         <span
@@ -101,8 +100,8 @@ export default function HeroSection() {
         </span>
       </div>
 
-      {/* Category cards strip at bottom center */}
-      <div className="absolute inset-x-0 bottom-6 z-10 mx-auto hidden max-w-[1400px] px-6 lg:block">
+      {/* Desktop category cards strip */}
+      <div className="absolute inset-x-0 bottom-4 z-10 mx-auto hidden max-w-[1400px] px-6 lg:block">
         <div className="grid grid-cols-4 gap-4">
           {CATEGORY_CARDS.map((cat) => (
             <Link
@@ -135,7 +134,36 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom-left social icons */}
+      {/* Mobile category cards ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â horizontal scroll */}
+      <div className="absolute inset-x-0 bottom-4 z-10 px-6 lg:hidden">
+        <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {CATEGORY_CARDS.map((cat) => (
+            <Link
+              key={cat.name}
+              href={cat.href}
+              className="group flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-black/40 p-3 backdrop-blur-xl"
+            >
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
+                <Image
+                  src={cat.image}
+                  alt={cat.name}
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <div className="font-display text-sm font-semibold text-white">
+                  {cat.name}
+                </div>
+                <div className="text-[10px] text-white/60">{cat.tagline}</div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom-left socials */}
       <div className="absolute bottom-6 left-6 z-10 hidden items-center gap-5 lg:flex">
         {SOCIALS.map(({ Icon, href }, i) => (
           <a
@@ -154,7 +182,8 @@ export default function HeroSection() {
       <div className="absolute bottom-6 right-6 z-10 hidden lg:flex">
         <div className="flex items-center gap-6 rounded-full border border-white/10 bg-black/40 px-6 py-3 text-[10px] uppercase tracking-[0.15em] text-white/70 backdrop-blur-xl">
           <span className="flex items-center gap-2">
-            <span className="text-violet-400">✦</span> Free Shipping Worldwide
+            <Sparkles size={12} className="text-violet-400" />
+            Free Shipping Worldwide
           </span>
           <span className="h-3 w-px bg-white/20" />
           <span>Secure Payments</span>

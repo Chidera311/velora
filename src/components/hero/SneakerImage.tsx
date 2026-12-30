@@ -51,14 +51,14 @@ export default function SneakerImage() {
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 pointer-events-none flex items-center justify-end pr-8 sm:pr-16 lg:pr-24"
-      style={{ perspective: "1000px" }}
+      className="absolute inset-0 pointer-events-none flex items-center justify-center lg:justify-end pr-0 sm:pr-0 lg:pr-24"
+      style={{ perspective: "1000px", perspectiveOrigin: "70% 50%" }}
     >
       <div
         ref={imgRef}
         className="relative will-change-transform"
         style={{
-          transformStyle: "preserve-3d",
+          transformStyle: "preserve-3d", transformOrigin: "center center",
           width: "min(85%, 700px)",
           aspectRatio: "1 / 1",
         }}

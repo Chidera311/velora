@@ -64,10 +64,13 @@ export default function HeroScene() {
             />
             <directionalLight position={[0, 5, 5]} intensity={0.8} color="#ffffff" />
 
-            <PurpleRing />
-            <ChromeRibbons />
-            <FloatingRocks />
-            <HeroParticles />
+            {/* Wrap all animation in a group shifted RIGHT to align with the sneaker */}
+            <group position={[3.0, 0, 0]}>
+              <PurpleRing />
+              <ChromeRibbons />
+              <FloatingRocks />
+              <HeroParticles />
+            </group>
           </Suspense>
         </Canvas>
       </div>

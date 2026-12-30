@@ -30,14 +30,14 @@ export default function HeroText() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mb-4 text-[10px] uppercase tracking-[0.4em] text-violet-300 sm:mb-6 sm:text-xs"
+          className="mb-3 text-[10px] uppercase tracking-[0.4em] text-violet-300 sm:mb-4 sm:text-xs"
           style={{ textShadow: "0 0 20px rgba(139, 92, 246, 0.5)" }}
         >
           New Collection · 2026
         </motion.p>
 
         <h1
-          className="font-display mb-4 text-4xl font-bold leading-[0.95] tracking-tight sm:mb-6 sm:text-5xl md:text-7xl lg:text-8xl"
+          className="font-display mb-4 text-4xl font-bold leading-[0.95] tracking-tight sm:mb-5 sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
           style={{ textShadow: "0 2px 30px rgba(0, 0, 0, 0.5)" }}
         >
           <StaggerLine text="DREAM BIGGER." delay={0.4} />
@@ -48,7 +48,7 @@ export default function HeroText() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.2 }}
-          className="mb-6 max-w-md text-sm leading-relaxed text-white/85 sm:mb-10 sm:text-base md:text-lg"
+          className="mb-5 max-w-md text-sm leading-relaxed text-white/85 sm:mb-7 sm:text-base"
           style={{ textShadow: "0 1px 15px rgba(0, 0, 0, 0.6)" }}
         >
           Step into a world of limitless style, where innovation meets elegance.
